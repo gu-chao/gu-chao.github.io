@@ -490,3 +490,8 @@ img.portrait {
 @media print {
 	#site-nav { display: none; }
 }
+
+/* Home page: the site name in the header is the page h1; no rule under it. */
+#site-title {
+	border-bottom: none;
+}
