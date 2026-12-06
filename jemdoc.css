@@ -8,7 +8,7 @@ table#tlayout {
 
 body {
 	background: white;
-	font-family: Georgia, serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 	padding-bottom: 8px;
 	margin: 0;
 }
@@ -381,14 +381,62 @@ table.imgtable, table.imgtable td {
 
 /* ---- Site refinements (2026-12) ---- */
 
-/* Centre the page and keep lines a readable length on wide screens. */
-body {
-	margin: 0 auto;
-	max-width: 1040px;
+/* Header: site name on a light band, horizontal navigation row below. */
+#site-header {
+	background: #f9f9f9;
+	font-family: inherit;
 }
 
-table#tlayout {
-	width: 100%;
+#site-title {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 0.5em 1.2em 0.4em 1.2em;
+	box-sizing: border-box;
+	font-size: 2.1em;
+	font-weight: bold;
+	line-height: 1.15;
+}
+
+#site-title a, #site-title a:hover {
+	color: #224b8d;
+	border-bottom: none;
+}
+
+#site-nav {
+	background: white;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	padding: 0 1.2em;
+}
+
+#site-nav a {
+	color: #333333;
+	font-size: 1.05em;
+	font-weight: 500;
+	padding: 0.85em 0.1em 0.65em 0.1em;
+	margin: 0 1.3em;
+	border-bottom: 3px solid transparent;
+}
+
+#site-nav a:hover {
+	color: #224b8d;
+	border-bottom: 3px solid #aac0e4;
+}
+
+#site-nav a.current, #site-nav a.current:hover {
+	color: #224b8d;
+	font-weight: 600;
+	border-bottom: 3px solid #224b8d;
+}
+
+/* Page content: centred, readable line length. */
+#layout-content {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 1.2em 1.2em 8px 1.2em;
+	box-sizing: border-box;
 }
 
 /* Portrait next to the address block on the home page. */
@@ -400,41 +448,35 @@ table.imgtable td:first-child {
 	padding-right: 1.6em;
 }
 
+table.imgtable {
+	margin-bottom: 1.8em;
+}
+
 img.portrait {
 	display: block;
 	border-radius: 6px;
 	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
 }
 
-/* Phones: left bar becomes a top bar; portrait stacks above the address. */
+/* Phones: tighter header; portrait stacks above the address. */
 @media screen and (max-width: 700px) {
-	table#tlayout, table#tlayout tbody, table#tlayout tr, table#tlayout td {
-		display: block;
+	#site-title {
+		font-size: 1.7em;
+		padding: 0.45em 0.8em 0.35em 0.8em;
 	}
-	td#layout-menu {
-		white-space: normal;
-		border-left: none;
-		border-right: none;
-		padding: 0.4em 0.8em;
+	#site-nav {
+		padding: 0 0.4em;
 	}
-	td#layout-menu div.menu-category, td#layout-menu div.menu-item {
-		display: inline-block;
-		padding-left: 0;
-		text-indent: 0;
+	#site-nav a {
+		margin: 0 0.65em;
+		font-size: 1em;
 	}
-	td#layout-menu div.menu-category {
-		border-bottom: none;
-		margin: 0 0.8em 0 0;
-		padding-top: 0;
-	}
-	td#layout-menu a {
-		margin-left: 0;
-		margin-right: 0.7em;
-		line-height: 2;
-	}
-	td#layout-content {
+	#layout-content {
 		padding-left: 0.8em;
 		padding-right: 0.8em;
+	}
+	table.imgtable, table.imgtable tbody, table.imgtable tr, table.imgtable td {
+		display: block;
 	}
 	table.imgtable td, table.imgtable td:first-child {
 		padding: 0 0 0.8em 0;
@@ -443,4 +485,8 @@ img.portrait {
 		max-width: 100%;
 		height: auto;
 	}
+}
+
+@media print {
+	#site-nav { display: none; }
 }
