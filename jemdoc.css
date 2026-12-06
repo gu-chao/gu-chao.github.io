@@ -174,11 +174,11 @@ div#footer {
 	border-top: 1px solid #c0c0c0;
 	padding-top: 0.1em;
 	margin-top: 4.0em;
-	color: #c0c0c0;
+	color: #767676;
 }
 
 div#footer a {
-	color: #80a0b0;
+	color: #527bbd;
 }
 
 div#footer-text {
@@ -377,4 +377,70 @@ img {
 table.imgtable, table.imgtable td {
     border: none;
     text-align: left;
+}
+
+/* ---- Site refinements (2026-12) ---- */
+
+/* Centre the page and keep lines a readable length on wide screens. */
+body {
+	margin: 0 auto;
+	max-width: 1040px;
+}
+
+table#tlayout {
+	width: 100%;
+}
+
+/* Portrait next to the address block on the home page. */
+table.imgtable td {
+	vertical-align: middle;
+}
+
+table.imgtable td:first-child {
+	padding-right: 1.6em;
+}
+
+img.portrait {
+	display: block;
+	border-radius: 6px;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Phones: left bar becomes a top bar; portrait stacks above the address. */
+@media screen and (max-width: 700px) {
+	table#tlayout, table#tlayout tbody, table#tlayout tr, table#tlayout td {
+		display: block;
+	}
+	td#layout-menu {
+		white-space: normal;
+		border-left: none;
+		border-right: none;
+		padding: 0.4em 0.8em;
+	}
+	td#layout-menu div.menu-category, td#layout-menu div.menu-item {
+		display: inline-block;
+		padding-left: 0;
+		text-indent: 0;
+	}
+	td#layout-menu div.menu-category {
+		border-bottom: none;
+		margin: 0 0.8em 0 0;
+		padding-top: 0;
+	}
+	td#layout-menu a {
+		margin-left: 0;
+		margin-right: 0.7em;
+		line-height: 2;
+	}
+	td#layout-content {
+		padding-left: 0.8em;
+		padding-right: 0.8em;
+	}
+	table.imgtable td, table.imgtable td:first-child {
+		padding: 0 0 0.8em 0;
+	}
+	#layout-content img {
+		max-width: 100%;
+		height: auto;
+	}
 }
